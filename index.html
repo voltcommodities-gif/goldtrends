@@ -123,6 +123,7 @@
   .card-head .sub { font-size: 11.5px; color: var(--text-muted); }
 
   .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .controls-label { font-size: 11.5px; color: var(--text-muted); margin-right: -2px; }
   .seg {
     display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden;
   }
@@ -179,8 +180,6 @@
   table.datatable td.chg-down { color: var(--bad); font-weight: 600; }
 
   .note { font-size: 11.5px; color: var(--text-muted); margin: 8px 2px 0; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 
 <div class="viz-root">
@@ -220,44 +219,29 @@
         </div>
         <div class="legend" id="demandLegend"></div>
         <div class="chart-wrap" id="demandChart"></div>
-        <p class="note">Toneladas. Investimento é a soma de barras/moedas + ETFs, mostrados separadamente.</p>
+        <p class="note">Toneladas. Investimento é a soma de barras/moedas + ETFs, mostrados separadamente. Barras hachuradas com contorno tracejado abaixo da linha zero indicam saída líquida (valor negativo).</p>
       </div>
 
-      <div class="grid2">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>Preço do ouro (LBMA)</h2>
-              <div class="sub">US$/oz</div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Composição da oferta</h2>
+            <div class="sub" id="supplySub"></div>
+          </div>
+          <div class="controls">
+            <div class="seg" id="supplyGranularity">
+              <button data-v="annual" class="active">Anual</button>
+              <button data-v="quarterly">Trimestral</button>
             </div>
-            <div class="controls">
-              <div class="seg" id="priceRange">
-                <button data-v="5">5 anos</button>
-                <button data-v="10" class="active">10 anos</button>
-                <button data-v="all">Tudo</button>
-              </div>
+            <div class="seg" id="supplyRange">
+              <button data-v="5">5 anos</button>
+              <button data-v="10" class="active">10 anos</button>
+              <button data-v="all">Tudo</button>
             </div>
           </div>
-          <div class="chart-wrap" id="priceChart"></div>
         </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>Composição da oferta</h2>
-              <div class="sub">Toneladas, anual</div>
-            </div>
-            <div class="controls">
-              <div class="seg" id="supplyRange">
-                <button data-v="5">5 anos</button>
-                <button data-v="10" class="active">10 anos</button>
-                <button data-v="all">Tudo</button>
-              </div>
-            </div>
-          </div>
-          <div class="legend" id="supplyLegend"></div>
-          <div class="chart-wrap" id="supplyChart"></div>
-        </div>
+        <div class="legend" id="supplyLegend"></div>
+        <div class="chart-wrap" id="supplyChart"></div>
       </div>
     </section>
 
@@ -265,32 +249,37 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Demanda por país</h2>
-            <div class="sub" id="countrySub"></div>
+            <h2>Demanda por país — Joalheria</h2>
+            <div class="sub" id="countrySubJewellery"></div>
           </div>
           <div class="controls">
-            <div class="seg" id="countryMetric">
-              <button data-v="jewellery" class="active">Joalheria</button>
-              <button data-v="barcoin">Barras e moedas</button>
+            <div class="seg" id="countryGranularityJewellery">
+              <button data-v="annual" class="active">Anual</button>
+              <button data-v="quarterly">Trimestral</button>
             </div>
-            <select class="dim" id="countryYear"></select>
+            <select class="dim" id="countryYearJewellery"></select>
           </div>
         </div>
-        <div class="chart-wrap" id="countryChart"></div>
-        <p class="note">Toneladas. Top 18 países/regiões por volume no ano selecionado.</p>
+        <div class="chart-wrap" id="countryChartJewellery"></div>
+        <p class="note">Toneladas. Top 18 países/regiões por volume no período selecionado.</p>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Demanda per capita</h2>
-            <div class="sub">Gramas por pessoa/ano (joalheria + barras e moedas)</div>
+            <h2>Demanda por país — Barras e moedas</h2>
+            <div class="sub" id="countrySubBarcoin"></div>
           </div>
           <div class="controls">
-            <select class="dim" id="capitaYear"></select>
+            <div class="seg" id="countryGranularityBarcoin">
+              <button data-v="annual" class="active">Anual</button>
+              <button data-v="quarterly">Trimestral</button>
+            </div>
+            <select class="dim" id="countryYearBarcoin"></select>
           </div>
         </div>
-        <div class="chart-wrap" id="capitaChart"></div>
+        <div class="chart-wrap" id="countryChartBarcoin"></div>
+        <p class="note">Toneladas. Top 18 países/regiões por volume no período selecionado.</p>
       </div>
     </section>
 
@@ -310,6 +299,12 @@
           <div>
             <h2>Patrimônio de ETFs por região</h2>
             <div class="sub">Toneladas, últimos 5 trimestres</div>
+          </div>
+          <div class="controls">
+            <div class="seg" id="etfRegionView">
+              <button data-v="bar" class="active">Barras</button>
+              <button data-v="line">Linha</button>
+            </div>
           </div>
         </div>
         <div class="legend" id="etfRegionLegend"></div>
@@ -399,11 +394,34 @@ function renderStackedBar(container, labels, series, opts) {
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const svg = svgEl('svg', {class:'chart', viewBox:`0 0 ${W} ${H}`});
 
-  const totals = labels.map((_, i) => series.reduce((s, ser) => s + (ser.visible !== false ? (ser.values[i]||0) : 0), 0));
-  const maxV = Math.max(...totals, 1);
+  const posTotals = labels.map((_, i) => series.reduce((s, ser) => {
+    if (ser.visible === false) return s;
+    const v = ser.values[i] || 0;
+    return v > 0 ? s + v : s;
+  }, 0));
+  const negTotals = labels.map((_, i) => series.reduce((s, ser) => {
+    if (ser.visible === false) return s;
+    const v = ser.values[i] || 0;
+    return v < 0 ? s + v : s;
+  }, 0));
+  const maxV = Math.max(...posTotals, 1);
+  const minV = Math.min(...negTotals, 0);
+  const hasNeg = minV < 0;
+
   const ticks = niceTicks(maxV, 4);
   const yTop = ticks[ticks.length-1] || 1;
-  const y = v => padT + plotH - (v / yTop) * plotH;
+  const negStep = hasNeg ? niceStep(Math.abs(minV), 2) : 0;
+  const yBottom = hasNeg ? -negStep * Math.ceil((Math.abs(minV) - 1e-9) / negStep) : 0;
+  const range = yTop - yBottom;
+  const y = v => padT + ((yTop - v) / range) * plotH;
+
+  if (hasNeg) {
+    const defs = svgEl('defs', {});
+    const pattern = svgEl('pattern', {id:'negHatch', width:6, height:6, patternTransform:'rotate(45)', patternUnits:'userSpaceOnUse'});
+    pattern.appendChild(svgEl('line', {x1:0, y1:0, x2:0, y2:6, stroke:'rgba(255,255,255,0.6)', 'stroke-width':2}));
+    defs.appendChild(pattern);
+    svg.appendChild(defs);
+  }
 
   ticks.forEach(t => {
     svg.appendChild(svgEl('line', {class:'gridline', x1:padL, x2:W-padR, y1:y(t), y2:y(t)}));
@@ -411,6 +429,20 @@ function renderStackedBar(container, labels, series, opts) {
     lab.textContent = t >= 1000 ? (t/1000).toFixed(1).replace('.0','')+'k' : Math.round(t);
     svg.appendChild(lab);
   });
+  if (hasNeg) {
+    const minLabelGap = 14;
+    let lastLabelY = y(0);
+    for (let t = -negStep; t >= yBottom - 1e-9; t -= negStep) {
+      svg.appendChild(svgEl('line', {class:'gridline', x1:padL, x2:W-padR, y1:y(t), y2:y(t)}));
+      if (y(t) - lastLabelY >= minLabelGap) {
+        const lab = svgEl('text', {class:'axis-label', x: padL-8, y: y(t)+3, 'text-anchor':'end'});
+        const at = Math.abs(t);
+        lab.textContent = '−' + (at >= 1000 ? (at/1000).toFixed(1).replace('.0','')+'k' : Math.round(at));
+        svg.appendChild(lab);
+        lastLabelY = y(t);
+      }
+    }
+  }
   svg.appendChild(svgEl('line', {class:'baseline', x1:padL, x2:W-padR, y1:y(0), y2:y(0)}));
 
   const n = labels.length;
@@ -422,26 +454,43 @@ function renderStackedBar(container, labels, series, opts) {
 
   for (let i=0;i<n;i++) {
     const cx = padL + bandW*i + bandW/2;
-    let yCursor = y(0);
+    let yCursorPos = y(0);
+    let yCursorNeg = y(0);
     const segRects = [];
     series.forEach(ser => {
       if (ser.visible === false) return;
       const v = ser.values[i] || 0;
-      if (v <= 0) return;
-      const segH = (v/yTop)*plotH;
-      const yTopSeg = yCursor - segH;
-      const r = svgEl('rect', {
-        x: cx - barW/2, y: yTopSeg + gap/2, width: barW,
-        height: Math.max(0, segH - gap), fill: ser.color, rx: 2
-      });
-      segRects.push({el:r, ser, v});
-      svg.appendChild(r);
-      yCursor = yTopSeg;
+      if (v === 0) return;
+      const segH = (Math.abs(v)/range)*plotH;
+      if (v > 0) {
+        const yTopSeg = yCursorPos - segH;
+        const r = svgEl('rect', {
+          x: cx - barW/2, y: yTopSeg + gap/2, width: barW,
+          height: Math.max(0, segH - gap), fill: ser.color, rx: 2
+        });
+        segRects.push({el:r, ser, v});
+        svg.appendChild(r);
+        yCursorPos = yTopSeg;
+      } else {
+        const rectY = yCursorNeg + gap/2, rectH = Math.max(0, segH - gap);
+        const r = svgEl('rect', {
+          x: cx - barW/2, y: rectY, width: barW, height: rectH,
+          fill: ser.color, rx: 2, stroke: 'var(--bad)', 'stroke-width': 1, 'stroke-dasharray': '3,2'
+        });
+        const hatch = svgEl('rect', {x: cx - barW/2, y: rectY, width: barW, height: rectH, fill: 'url(#negHatch)', rx: 2});
+        segRects.push({el:r, ser, v});
+        svg.appendChild(r);
+        svg.appendChild(hatch);
+        yCursorNeg += segH;
+      }
     });
     const hit = svgEl('rect', {x: cx - bandW/2, y: padT, width: bandW, height: plotH, fill:'transparent'});
     hit.addEventListener('pointermove', e => {
       segRects.forEach(s => s.el.style.opacity = 0.75);
-      const rows = series.filter(s=>s.visible!==false).map(s => ttRow(s.color, s.name, fmt0(s.values[i]) + ' t'));
+      const rows = series.filter(s=>s.visible!==false).map(s => {
+        const v = s.values[i];
+        return ttRow(s.color, s.name, fmt0(v) + ' t' + (v < 0 ? ' (saída)' : ''));
+      });
       showTooltip(e.clientX, e.clientY, ttBlock(labels[i], rows));
     });
     hit.addEventListener('pointerleave', () => { segRects.forEach(s => s.el.style.opacity = 1); hideTooltip(); });
@@ -680,33 +729,33 @@ function renderDemandChart() {
   buildLegend(document.getElementById('demandLegend'), DEMAND_CATS, () => renderDemandChart());
 }
 
-let priceRange = '10';
-function renderPriceChart() {
-  const labels = DATA.years.map(String);
-  const sliced = sliceRange(labels, 'annual', priceRange);
-  const values = sliceRange(DATA.annual['Gold Price USD'], 'annual', priceRange);
-  const container = document.getElementById('priceChart');
-  renderLineChart(container, sliced, [{name:'Preço LBMA', color:'var(--s1)', values, visible:true}], {
-    height:260, area:true, zeroBase:false,
-    fmtY: v => '$'+Math.round(v).toLocaleString('pt-BR'),
-    fmtTooltip: v => '$'+fmt0(v)
-  });
-}
-
 const SUPPLY_CATS = [
   {key:'Mine Production', name:'Produção de minas', color:'var(--s1)'},
   {key:'Recycled Gold', name:'Ouro reciclado', color:'var(--s3)'},
   {key:'Net Producer Hedging', name:'Hedge de produtores', color:'var(--s5)'},
 ];
-let supplyRange = '10';
+let supplyState = {granularity:'annual', range:'10'};
 function renderSupplyChart() {
-  const labels = DATA.years.map(String);
-  const sliced = sliceRange(labels, 'annual', supplyRange);
+  const mode = supplyState.granularity;
+  const labels = mode === 'annual' ? DATA.years.map(String) : DATA.quarters;
+  const fullLabels = sliceRange(labels, mode, supplyState.range);
+
   const series = SUPPLY_CATS.map(c => ({
     key:c.key, name:c.name, color:c.color, visible:c.visible,
-    values: sliceRange(DATA.annual[c.key], 'annual', supplyRange)
+    values: sliceRange(DATA[mode][c.key], mode, supplyState.range)
   }));
-  renderStackedBar(document.getElementById('supplyChart'), sliced, series, {height:260});
+
+  const sub = mode === 'annual'
+    ? `Toneladas · Anual · ${fullLabels[0]}–${fullLabels[fullLabels.length-1]}`
+    : `Toneladas · Trimestral · ${fullLabels[0]}–${fullLabels[fullLabels.length-1]}`;
+  document.getElementById('supplySub').textContent = sub;
+
+  const container = document.getElementById('supplyChart');
+  if (mode === 'annual') {
+    renderStackedBar(container, fullLabels, series, {height:260});
+  } else {
+    renderLineChart(container, fullLabels, series, {height:260});
+  }
   buildLegend(document.getElementById('supplyLegend'), SUPPLY_CATS, () => renderSupplyChart());
 }
 
@@ -730,34 +779,41 @@ function populateYearSelect(sel, years, selected) {
   });
 }
 
-let countryMetric = 'jewellery';
-function renderCountryChart() {
-  const table = countryMetric === 'jewellery' ? DATA.jewellery_country : DATA.barcoin_country;
-  const yearSel = document.getElementById('countryYear');
-  const year = parseInt(yearSel.value || table.years[table.years.length-1]);
-  const yIdx = table.years.indexOf(year);
-  const leaves = leafCountries(table.countries)
-    .map(c => ({label:c.label, value: c.data.annual[yIdx] || 0}))
-    .filter(c => c.value > 0)
-    .sort((a,b) => b.value - a.value)
-    .slice(0, 18);
-  document.getElementById('countrySub').textContent =
-    (countryMetric === 'jewellery' ? 'Joalheria' : 'Barras e moedas') + ' · ' + year;
-  renderHBar(document.getElementById('countryChart'), leaves, {color:'var(--s1)', unit:'toneladas', fmtVal: v=>fmt1(v)+' t', labelW:150});
+function makeCountryPanel(tableGetter, label, ids) {
+  const state = {granularity:'annual'};
+  function periods() {
+    const t = tableGetter();
+    return state.granularity === 'annual' ? t.years : t.quarters;
+  }
+  function populate() {
+    const p = periods();
+    populateYearSelect(document.getElementById(ids.year), p, p[p.length-1]);
+  }
+  function render() {
+    const t = tableGetter();
+    const p = periods();
+    const sel = document.getElementById(ids.year);
+    const period = state.granularity === 'annual' ? parseInt(sel.value) : sel.value;
+    const idx = p.indexOf(period);
+    const safeIdx = idx >= 0 ? idx : p.length-1;
+    const leaves = leafCountries(t.countries)
+      .map(c => ({label:c.label, value: (state.granularity === 'annual' ? c.data.annual[safeIdx] : c.data.quarterly[safeIdx]) || 0}))
+      .filter(c => c.value > 0)
+      .sort((a,b) => b.value - a.value)
+      .slice(0, 18);
+    document.getElementById(ids.sub).textContent =
+      (state.granularity === 'annual' ? 'Anual' : 'Trimestral') + ' · ' + p[safeIdx];
+    renderHBar(document.getElementById(ids.chart), leaves, {color:'var(--s1)', unit:'toneladas', fmtVal: v=>fmt1(v)+' t', labelW:150});
+  }
+  segWire(ids.gran, v => { state.granularity = v; populate(); render(); });
+  document.getElementById(ids.year).addEventListener('change', render);
+  return { populate, render };
 }
 
-let capitaYearG;
-function renderCapitaChart() {
-  const sel = document.getElementById('capitaYear');
-  const year = parseInt(sel.value || DATA.per_capita.years[DATA.per_capita.years.length-1]);
-  const yIdx = DATA.per_capita.years.indexOf(year);
-  const leaves = leafCountries(DATA.per_capita.countries)
-    .map(c => ({label:c.label, value: (c.data[yIdx]||0) }))
-    .filter(c => c.value > 0)
-    .sort((a,b) => b.value - a.value)
-    .slice(0, 18);
-  renderHBar(document.getElementById('capitaChart'), leaves, {color:'var(--s2)', unit:'g/pessoa', fmtVal: v=>v.toFixed(1)+' g', labelW:150});
-}
+const jewelleryCountryPanel = makeCountryPanel(() => DATA.jewellery_country, 'Joalheria',
+  {gran:'countryGranularityJewellery', year:'countryYearJewellery', chart:'countryChartJewellery', sub:'countrySubJewellery'});
+const barcoinCountryPanel = makeCountryPanel(() => DATA.barcoin_country, 'Barras e moedas',
+  {gran:'countryGranularityBarcoin', year:'countryYearBarcoin', chart:'countryChartBarcoin', sub:'countrySubBarcoin'});
 
 /* =====================================================================
    ETFs TAB
@@ -794,13 +850,19 @@ const ETF_REGIONS = [
   {key:'Asia', name:'Ásia', color:'var(--s3)'},
   {key:'Other', name:'Outros', color:'var(--s5)'},
 ];
+let etfRegionView = 'bar';
 function renderEtfRegionChart() {
   const labels = DATA.etf_regions.quarters;
   const series = ETF_REGIONS.map(r => ({
     key:r.key, name:r.name, color:r.color, visible:r.visible,
     values: DATA.etf_regions.data[r.key]
   }));
-  renderStackedBar(document.getElementById('etfRegionChart'), labels, series, {height:260});
+  const container = document.getElementById('etfRegionChart');
+  if (etfRegionView === 'bar') {
+    renderStackedBar(container, labels, series, {height:260});
+  } else {
+    renderLineChart(container, labels, series, {height:260});
+  }
   buildLegend(document.getElementById('etfRegionLegend'), ETF_REGIONS, () => renderEtfRegionChart());
 }
 
@@ -829,28 +891,21 @@ function segWire(id, onChange) {
 }
 segWire('demandGranularity', v => { demandState.granularity = v; renderDemandChart(); });
 segWire('demandRange', v => { demandState.range = v; renderDemandChart(); });
-segWire('priceRange', v => { priceRange = v; renderPriceChart(); });
-segWire('supplyRange', v => { supplyRange = v; renderSupplyChart(); });
-segWire('countryMetric', v => { countryMetric = v; renderCountryChart(); });
-
-document.getElementById('countryYear').addEventListener('change', renderCountryChart);
-document.getElementById('capitaYear').addEventListener('change', renderCapitaChart);
-
+segWire('supplyGranularity', v => { supplyState.granularity = v; renderSupplyChart(); });
+segWire('supplyRange', v => { supplyState.range = v; renderSupplyChart(); });
+segWire('etfRegionView', v => { etfRegionView = v; renderEtfRegionChart(); });
 function rerenderVisible() {
-  renderDemandChart(); renderPriceChart(); renderSupplyChart();
-  renderCountryChart(); renderCapitaChart();
+  renderDemandChart(); renderSupplyChart();
+  jewelleryCountryPanel.render(); barcoinCountryPanel.render();
   renderEtfRegionChart();
 }
 
 function init() {
   buildKPIs();
-  populateYearSelect(document.getElementById('countryYear'), DATA.jewellery_country.years, DATA.jewellery_country.years[DATA.jewellery_country.years.length-1]);
-  populateYearSelect(document.getElementById('capitaYear'), DATA.per_capita.years, DATA.per_capita.years[DATA.per_capita.years.length-1]);
+  jewelleryCountryPanel.populate(); barcoinCountryPanel.populate();
   renderDemandChart();
-  renderPriceChart();
   renderSupplyChart();
-  renderCountryChart();
-  renderCapitaChart();
+  jewelleryCountryPanel.render(); barcoinCountryPanel.render();
   renderEtfTable();
   renderEtfRegionChart();
 }
